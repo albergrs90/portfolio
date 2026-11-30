@@ -1,0 +1,128 @@
+/* Animaciones aisladas del AI Portfolio Assistant. No tocan estilos globales. */
+
+/*
+ * El `:focus-visible` global de index.css no está en una capa, así que gana a
+ * las utilidades de Tailwind. Quitamos solo el contorno del textarea: el foco
+ * se comunica con el borde del contenedor (focus-within).
+ */
+.assistant-composer textarea:focus-visible {
+  outline: none;
+}
+
+.assistant-window {
+  animation: assistant-pop 0.28s var(--ease-out) both;
+  transform-origin: bottom right;
+}
+
+.assistant-message {
+  animation: assistant-fade-up 0.3s var(--ease-out) both;
+}
+
+.assistant-modal-backdrop {
+  animation: assistant-backdrop 0.18s ease-out both;
+}
+
+.assistant-modal {
+  animation: assistant-modal-pop 0.24s var(--ease-out) both;
+}
+
+.assistant-dot {
+  display: block;
+  height: 6px;
+  width: 6px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  color: var(--color-muted);
+  animation: assistant-dot 1.2s ease-in-out infinite;
+}
+
+.assistant-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.assistant-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.assistant-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.assistant-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.assistant-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.assistant-scroll::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+@keyframes assistant-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes assistant-backdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes assistant-modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes assistant-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes assistant-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistant-window,
+  .assistant-message,
+  .assistant-modal-backdrop,
+  .assistant-modal,
+  .assistant-dot {
+    animation: none;
+  }
+}

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { GithubIcon } from "./SocialIcons";
+import { AssistantTrigger } from "./assistant/AssistantTrigger";
 import { PROFILE } from "../data/about";
 import { useScrolled } from "../hooks/useScrolled";
 import { trackEvent } from "../utils/analytics";
@@ -64,13 +65,13 @@ export const Navbar = () => {
           <span className="flex h-9 w-9 items-center justify-center rounded-md border border-line-strong font-display text-lg italic leading-none">
             AG
           </span>
-          <span className="hidden text-sm font-medium tracking-tight sm:block">
+          <span className="hidden text-sm font-medium tracking-tight lg:block">
             Alberto García <span className="text-muted">Ríos</span>
           </span>
         </Link>
 
         {/* Navegación desktop */}
-        <nav className="hidden items-center gap-6 md:flex lg:gap-8">
+        <nav className="hidden items-center gap-4 md:flex lg:gap-8">
           {NAV_LINKS.map((link) => {
             const active = isActive(pathname, link.to);
             return (
@@ -115,27 +116,22 @@ export const Navbar = () => {
           >
             <GithubIcon className="h-4 w-4" />
           </a>
-          <Link
-            to="/contact"
-            onClick={() =>
-              trackEvent("cta_contact_click", { location: "navbar_desktop" })
-            }
-            className="rounded-lg bg-ink px-4 py-2 text-[13px] font-semibold text-canvas transition-colors hover:bg-white"
-          >
-            Hablemos
-          </Link>
+          <AssistantTrigger />
         </div>
 
-        {/* Botón móvil */}
-        <button
-          onClick={toggleMenu}
-          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-md text-muted transition-colors hover:bg-white/[0.04] hover:text-ink md:hidden"
-          aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
-          aria-expanded={isOpen}
-          aria-controls="mobile-menu"
-        >
-          {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        {/* Acciones móvil: chat siempre visible + menú */}
+        <div className="flex items-center gap-2 md:hidden">
+          <AssistantTrigger onActivate={() => setIsOpen(false)} />
+          <button
+            onClick={toggleMenu}
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-md text-muted transition-colors hover:bg-white/[0.04] hover:text-ink"
+            aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+          >
+            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Menú móvil */}
@@ -155,16 +151,6 @@ export const Navbar = () => {
                 {link.label}
               </Link>
             ))}
-            <Link
-              to="/contact"
-              onClick={() => {
-                setIsOpen(false);
-                trackEvent("cta_contact_click", { location: "navbar_mobile" });
-              }}
-              className="mt-4 inline-flex items-center justify-center rounded-lg bg-ink px-4 py-3 text-sm font-semibold text-canvas"
-            >
-              Hablemos
-            </Link>
           </nav>
         </div>
       )}
