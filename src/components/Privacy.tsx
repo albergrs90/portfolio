@@ -61,7 +61,8 @@ export const Privacy = () => {
           <Section id="datos" title="Qué datos trato">
             <p>
               Los que envías en el formulario de contacto: nombre, correo
-              electrónico y mensaje. También los datos técnicos que los
+              electrónico y mensaje. Si usas el asistente virtual, los mensajes
+              que escribes en el chat. También los datos técnicos que los
               proveedores de alojamiento y seguridad registran al acceder al
               sitio, como la dirección IP o el agente de usuario.
             </p>
@@ -78,18 +79,51 @@ export const Privacy = () => {
 
           <Section id="conservacion" title="Cuánto tiempo">
             <p>
-              Conservo los mensajes hasta 12 meses desde el último contacto,
-              salvo que solicites su supresión antes.
+              Conservo los mensajes del formulario hasta 12 meses desde el
+              último contacto, salvo que solicites su supresión antes. Las
+              conversaciones del asistente virtual caducan a los 30 días y se
+              eliminan de forma periódica; también puedes borrarlas cuando
+              quieras con «Nueva conversación».
             </p>
           </Section>
 
           <Section id="destinatarios" title="Quién los procesa">
             <p>
               El sitio se aloja en Netlify. El formulario guarda los mensajes en
-              Supabase y los envía por correo mediante Resend. Estos proveedores
-              actúan como encargados del tratamiento y solo acceden a los datos
-              necesarios para prestar el servicio. No se ceden a terceros con
-              otras finalidades.
+              Supabase y los envía por correo mediante Resend. El asistente
+              virtual usa una Edge Function de Supabase y Gemini (Google) para
+              generar las respuestas. Estos proveedores actúan como encargados
+              del tratamiento y solo acceden a los datos necesarios para prestar
+              el servicio. No se ceden a terceros con otras finalidades.
+            </p>
+          </Section>
+
+          <Section id="asistente" title="Asistente virtual con IA">
+            <p>
+              El botón «Alberto AI» de la barra de navegación abre un chat atendido por un
+              asistente virtual, no por Alberto. Las respuestas se generan con
+              Gemini, de Google, a partir de mi información profesional pública
+              y del mensaje que escribes.
+            </p>
+            <p>
+              No compartas datos personales sensibles, currículos, ofertas de
+              trabajo ni información confidencial: el asistente solo responde
+              preguntas sobre mi perfil profesional. Si no tienes claro cómo se
+              tratará un dato, no lo escribas en el chat.
+            </p>
+            <p>
+              Las conversaciones se guardan en Supabase durante 30 días,
+              asociadas a un identificador anónimo que el navegador conserva
+              solo mientras la pestaña está abierta. No hay registro ni inicio
+              de sesión. Puedes borrar la conversación con «Nueva
+              conversación». Para limitar abusos se guarda un hash de la
+              dirección IP, no la IP en claro.
+            </p>
+            <p>
+              En el plan gratuito de Gemini, Google puede usar el contenido
+              enviado para mejorar sus productos. Si no aceptas este
+              tratamiento, no uses el asistente. El resto del portfolio sigue
+              funcionando con normalidad.
             </p>
           </Section>
 
@@ -132,8 +166,11 @@ export const Privacy = () => {
           <Section id="seguridad" title="Seguridad">
             <p>
               El formulario envía los datos por HTTPS y la base de datos
-              restringe el acceso público. Ningún sistema es infalible, pero
-              aplico medidas razonables para proteger la información.
+              restringe el acceso público. El asistente guarda las
+              conversaciones en tablas sin acceso público: solo la Edge
+              Function, con credenciales de servidor, puede leerlas o
+              escribirlas. Ningún sistema es infalible, pero aplico medidas
+              razonables para proteger la información.
             </p>
           </Section>
 
